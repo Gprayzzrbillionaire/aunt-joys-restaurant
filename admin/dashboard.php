@@ -157,21 +157,33 @@ $recent_orders = $pdo->query("SELECT o.*, u.full_name
                     <i class="fas fa-users"></i>
                     <h3>Manage Users</h3>
                 </a>
-                <a href="homepage_manager.php" class="admin-link">
-                    <i class="fas fa-home"></i>
-                    <h3>Homepage Manager</h3>
-                </a>
                 <a href="content_manager.php" class="admin-link">
                     <i class="fas fa-edit"></i>
                     <h3>Content Manager</h3>
                 </a>
+                <a href="site_content.php" class="admin-link">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Site Content</h3>
+                </a>
+                <a href="site_settings.php" class="admin-link">
+                    <i class="fas fa-cog"></i>
+                    <h3>Site Settings</h3>
+                </a>
+                <a href="homepage_manager.php" class="admin-link">
+                    <i class="fas fa-home"></i>
+                    <h3>Homepage Manager</h3>
+                </a>
                 <a href="menu_manager.php" class="admin-link">
-                    <i class="fas fa-utensils"></i>
+                    <i class="fas fa-list"></i>
                     <h3>Menu Manager</h3>
+                </a>
+                <a href="advanced_content_manager.php" class="admin-link">
+                    <i class="fas fa-tools"></i>
+                    <h3>Advanced Content</h3>
                 </a>
                 <a href="../manager/reports.php" class="admin-link">
                     <i class="fas fa-chart-bar"></i>
-                    <h3>View Reports</h3>
+                    <h3>Sales Reports</h3>
                 </a>
             </div>
             

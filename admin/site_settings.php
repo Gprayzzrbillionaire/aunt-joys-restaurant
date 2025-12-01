@@ -1,5 +1,4 @@
 <?php
-session_start();
 require_once '../includes/config.php';
 
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
@@ -11,7 +10,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 if ($_POST) {
     if (isset($_POST['update_homepage'])) {
         foreach ($_POST['homepage'] as $key => $value) {
-            $stmt = $pdo->prepare("INSERT INTO site_content (section, key_name, content) VALUES ('homepage', ?, ?) ON DUPLICATE KEY UPDATE content = ?");
+            $stmt = $pdo->prepare("INSERT INTO site_content (section, content_key, content_value) VALUES ('homepage', ?, ?) ON DUPLICATE KEY UPDATE content_value = ?");
             $stmt->execute([$key, $value, $value]);
         }
         $success = "Homepage settings updated successfully!";
@@ -19,7 +18,7 @@ if ($_POST) {
     
     if (isset($_POST['update_features'])) {
         foreach ($_POST['features'] as $key => $value) {
-            $stmt = $pdo->prepare("INSERT INTO site_content (section, key_name, content) VALUES ('features', ?, ?) ON DUPLICATE KEY UPDATE content = ?");
+            $stmt = $pdo->prepare("INSERT INTO site_content (section, content_key, content_value) VALUES ('features', ?, ?) ON DUPLICATE KEY UPDATE content_value = ?");
             $stmt->execute([$key, $value, $value]);
         }
         $success = "Features updated successfully!";
@@ -27,7 +26,7 @@ if ($_POST) {
     
     if (isset($_POST['update_social'])) {
         foreach ($_POST['social'] as $key => $value) {
-            $stmt = $pdo->prepare("INSERT INTO site_content (section, key_name, content) VALUES ('social', ?, ?) ON DUPLICATE KEY UPDATE content = ?");
+            $stmt = $pdo->prepare("INSERT INTO site_content (section, content_key, content_value) VALUES ('social', ?, ?) ON DUPLICATE KEY UPDATE content_value = ?");
             $stmt->execute([$key, $value, $value]);
         }
         $success = "Social media links updated successfully!";
@@ -36,7 +35,7 @@ if ($_POST) {
     if (isset($_POST['toggle_feature'])) {
         $feature = $_POST['feature_name'];
         $status = $_POST['feature_status'] == '1' ? '0' : '1';
-        $stmt = $pdo->prepare("INSERT INTO site_content (section, key_name, content) VALUES ('feature_toggles', ?, ?) ON DUPLICATE KEY UPDATE content = ?");
+        $stmt = $pdo->prepare("INSERT INTO site_content (section, content_key, content_value) VALUES ('feature_toggles', ?, ?) ON DUPLICATE KEY UPDATE content_value = ?");
         $stmt->execute([$feature, $status, $status]);
         $success = "Feature toggle updated successfully!";
     }
@@ -45,21 +44,21 @@ if ($_POST) {
 // Get current settings
 function getSetting($section, $key, $default = '') {
     global $pdo;
-    $stmt = $pdo->prepare("SELECT content FROM site_content WHERE section = ? AND key_name = ?");
+    $stmt = $pdo->prepare("SELECT content_value FROM site_content WHERE section = ? AND content_key = ?");
     $stmt->execute([$section, $key]);
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
-    return $result ? $result['content'] : $default;
+    return $result ? $result['content_value'] : $default;
 }
 
 // Get all settings for a section
 function getSectionSettings($section) {
     global $pdo;
-    $stmt = $pdo->prepare("SELECT key_name, content FROM site_content WHERE section = ?");
+    $stmt = $pdo->prepare("SELECT content_key, content_value FROM site_content WHERE section = ?");
     $stmt->execute([$section]);
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
     $settings = [];
     foreach ($results as $row) {
-        $settings[$row['key_name']] = $row['content'];
+        $settings[$row['content_key']] = $row['content_value'];
     }
     return $settings;
 }
