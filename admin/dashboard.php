@@ -109,7 +109,7 @@ $recent_orders = $pdo->query("SELECT o.*, u.full_name
                     <li><a href="dashboard.php" class="active">Dashboard</a></li>
                     <li><a href="meals.php">Meals</a></li>
                     <li><a href="order.php">Orders</a></li>
-                    <li><a href="users.php">Users</a></li>
+                    <li><a href="user.php">Users</a></li>
                     <li><a href="../includes/logout.php">Logout (<?php echo $_SESSION['full_name']; ?>)</a></li>
                 </ul>
             </nav>
@@ -153,9 +153,21 @@ $recent_orders = $pdo->query("SELECT o.*, u.full_name
                     <i class="fas fa-shopping-cart"></i>
                     <h3>Manage Orders</h3>
                 </a>
-                <a href="users.php" class="admin-link">
+                <a href="user.php" class="admin-link">
                     <i class="fas fa-users"></i>
                     <h3>Manage Users</h3>
+                </a>
+                <a href="homepage_manager.php" class="admin-link">
+                    <i class="fas fa-home"></i>
+                    <h3>Homepage Manager</h3>
+                </a>
+                <a href="content_manager.php" class="admin-link">
+                    <i class="fas fa-edit"></i>
+                    <h3>Content Manager</h3>
+                </a>
+                <a href="menu_manager.php" class="admin-link">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Menu Manager</h3>
                 </a>
                 <a href="../manager/reports.php" class="admin-link">
                     <i class="fas fa-chart-bar"></i>

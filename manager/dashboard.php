@@ -107,7 +107,7 @@ $recent_orders = $pdo->query("SELECT o.*, u.full_name
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="dashboard.php" class="active">Dashboard</a></li>
                     <li><a href="reports.php">Reports</a></li>
-                    <li><a href="../admin/orders.php">Orders</a></li>
+                    <li><a href="../admin/order.php">Orders</a></li>
                     <li><a href="../admin/meals.php">Meals</a></li>
                     <li><a href="../includes/logout.php">Logout (<?php echo $_SESSION['full_name']; ?>)</a></li>
                 </ul>
@@ -144,7 +144,7 @@ $recent_orders = $pdo->query("SELECT o.*, u.full_name
                     <i class="fas fa-chart-bar"></i>
                     <h3>View Reports</h3>
                 </a>
-                <a href="../admin/orders.php" class="admin-link">
+                <a href="../admin/order.php" class="admin-link">
                     <i class="fas fa-shopping-cart"></i>
                     <h3>Manage Orders</h3>
                 </a>

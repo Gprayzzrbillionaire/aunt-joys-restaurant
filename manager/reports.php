@@ -16,6 +16,48 @@ $revenue_report = $pdo->prepare("
     ORDER BY date DESC
 ");
 $revenue_report->execute([$month, $year]);
+$daily_revenue <?php
+session_start();
+require_once '../includes/db.php';
+
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'manager') {
+    header('Location: ../login.php');
+    exit();
+}
+
+$month = $_GET['month'] ?? date('n');
+$year = $_GET['year'] ?? date('Y');
+
+// Daily revenue
+$revenue_report = $pdo->prepare("
+    SELECT DATE(created_at) as date, COUNT(*) as orders, SUM(total_amount) as revenue
+    FROM orders 
+    WHERE status = 'delivered' AND MONTH(created_at) = ? AND YEAR(created_at) = ?
+    GROUP BY DATE(created_at)
+    ORDER BY date
+");
+$revenue_report->execute([$month, $year]);
+$daily_revenue <?php
+session_start();
+require_once '../includes/db.php';
+
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'manager') {
+    header('Location: ../login.php');
+    exit();
+}
+
+$month = $_GET['month'] ?? date('n');
+$year = $_GET['year'] ?? date('Y');
+
+// Daily revenue
+$revenue_report = $pdo->prepare("
+    SELECT DATE(created_at) as date, COUNT(*) as orders, SUM(total_amount) as revenue
+    FROM orders 
+    WHERE status = 'delivered' AND MONTH(created_at) = ? AND YEAR(created_at) = ?
+    GROUP BY DATE(created_at)
+    ORDER BY date
+");
+$revenue_report->execute([$month, $year]);
 $daily_revenue = $revenue_report->fetchAll(PDO::FETCH_ASSOC);
 
 // Best selling items
@@ -50,6 +92,7 @@ $summary = $monthly_summary->fetch(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sales Reports - Aunt Joy's Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -64,7 +107,7 @@ $summary = $monthly_summary->fetch(PDO::FETCH_ASSOC);
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="dashboard.php">Dashboard</a></li>
                     <li><a href="reports.php" class="active">Reports</a></li>
-                    <li><a href="../admin/orders.php">Orders</a></li>
+                    <li><a href="../admin/order.php">Orders</a></li>
                     <li><a href="../includes/logout.php">Logout (<?php echo $_SESSION['full_name']; ?>)</a></li>
                 </ul>
             </nav>
@@ -106,6 +149,14 @@ $summary = $monthly_summary->fetch(PDO::FETCH_ASSOC);
                         <button type="submit" class="btn">
                             <i class="fas fa-filter"></i> Generate Report
                         </button>
+                        
+                        <a href="export_report.php?format=pdf&month=<?php echo $month; ?>&year=<?php echo $year; ?>" class="btn" style="background: #dc3545; margin-left: 10px;">
+                            <i class="fas fa-file-pdf"></i> Export PDF
+                        </a>
+                        
+                        <a href="export_report.php?format=excel&month=<?php echo $month; ?>&year=<?php echo $year; ?>" class="btn" style="background: #28a745; margin-left: 10px;">
+                            <i class="fas fa-file-excel"></i> Export Excel
+                        </a>
                     </div>
                 </form>
             </div>

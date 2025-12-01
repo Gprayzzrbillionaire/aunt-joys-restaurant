@@ -42,8 +42,8 @@ $orders = $pdo->query("SELECT o.*, u.full_name, u.email, u.phone
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="dashboard.php">Dashboard</a></li>
                     <li><a href="meals.php">Meals</a></li>
-                    <li><a href="orders.php" class="active">Orders</a></li>
-                    <li><a href="users.php">Users</a></li>
+                    <li><a href="order.php" class="active">Orders</a></li>
+                    <li><a href="user.php">Users</a></li>
                     <li><a href="../includes/logout.php">Logout (<?php echo $_SESSION['full_name']; ?>)</a></li>
                 </ul>
             </nav>

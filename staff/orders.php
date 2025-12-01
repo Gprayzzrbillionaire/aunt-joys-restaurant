@@ -1,7 +1,7 @@
 <?php
 require_once '../includes/config.php';
 require_once '../includes/auth.php';
-$auth->requireRole(['staff', 'admin']);
+$auth->requireRole(['staff', 'manager', 'admin']);
 
 // Handle status updates
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {

@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Aunt Joy's Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -32,9 +33,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </header>
 
-    <section class="featured-menu" style="padding: 150px 0;">
+    <section class="featured-menu" style="padding: 120px 0 80px;">
         <div class="container">
-            <div style="max-inline-size: 400px; margin-block: 0; margin-inline: auto;">
+            <div style="max-width: 400px; margin: 0 auto; padding: 0 20px;">
                 <div class="section-title">
                     <h2>Login</h2>
                     <p>Access your account</p>
@@ -47,28 +48,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <form method="POST">
                     <div class="form-group">
                         <label for="username">Username or Email</label>
-                        <input type="text" id="username" name="username" class="form-control" required>
+                        <input type="text" id="username" name="username" class="form-control" required autocomplete="username">
                     </div>
                     
                     <div class="form-group">
                         <label for="password">Password</label>
-                        <input type="password" id="password" name="password" class="form-control" required>
+                        <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password">
                     </div>
                     
-                    <button type="submit" class="btn" style="inline-size: 100%;">Login</button>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Login</button>
                 </form>
                 
-                <p style="text-align: center; margin-block-start: 20px;">
-                    Don't have an account? <a href="register.php">Register here</a>
+                <p style="text-align: center; margin-top: 20px;">
+                    Don't have an account? <a href="register.php" style="color: var(--primary); text-decoration: none; font-weight: 600;">Register here</a>
                 </p>
-                
-                <div style="margin-block-start: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
-                    <h4>Test Accounts:</h4>
-                    <p><strong>Admin:</strong> admin / admin123</p>
-                    <p><strong>Manager:</strong> manager / manager123</p>
-                    <p><strong>Staff:</strong> staff / staff123</p>
-                    <p><strong>Customer:</strong> customer1 / customer123</p>
-                </div>
             </div>
         </div>
     </section>

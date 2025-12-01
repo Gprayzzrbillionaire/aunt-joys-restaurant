@@ -74,8 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_meal'])) {
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="dashboard.php">Dashboard</a></li>
                     <li><a href="meals.php" class="active">Meals</a></li>
-                    <li><a href="orders.php">Orders</a></li>
-                    <li><a href="users.php">Users</a></li>
+                    <li><a href="order.php">Orders</a></li>
+                    <li><a href="user.php">Users</a></li>
                     <li><a href="../includes/logout.php">Logout (<?php echo $_SESSION['full_name']; ?>)</a></li>
                 </ul>
             </nav>

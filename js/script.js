@@ -1,6 +1,7 @@
 // Cart functionality - Updated version
 document.addEventListener('DOMContentLoaded', function() {
     initializeApp();
+    initializeMealRotation();
 });
 
 function initializeApp() {
@@ -13,31 +14,92 @@ function setupEventListeners() {
     // Mobile menu
     const mobileMenu = document.querySelector('.mobile-menu');
     const nav = document.querySelector('nav ul');
+    const header = document.getElementById('header');
     
     if (mobileMenu && nav) {
-        mobileMenu.addEventListener('click', function() {
+        mobileMenu.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
             nav.classList.toggle('show');
-        });
-    }
-
-    // Header scroll effect
-    const header = document.getElementById('header');
-    if (header) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 100) {
-                header.classList.add('scrolled');
+            
+            // Toggle hamburger animation
+            const icon = mobileMenu.querySelector('i');
+            if (nav.classList.contains('show')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
             } else {
-                header.classList.remove('scrolled');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close menu when clicking on nav links
+        nav.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A') {
+                nav.classList.remove('show');
+                const icon = mobileMenu.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
             }
         });
     }
 
-    // Close mobile menu when clicking outside
+    // Header scroll effect with throttling
+    if (header) {
+        let ticking = false;
+        
+        function updateHeader() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            ticking = false;
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        });
+    }
+
+    // Close mobile menu when clicking outside or on escape
     document.addEventListener('click', function(e) {
         if (nav && nav.classList.contains('show') && 
             !e.target.closest('nav') && 
             !e.target.closest('.mobile-menu')) {
             nav.classList.remove('show');
+            const icon = mobileMenu?.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+    });
+    
+    // Close mobile menu on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && nav && nav.classList.contains('show')) {
+            nav.classList.remove('show');
+            const icon = mobileMenu?.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768 && nav && nav.classList.contains('show')) {
+            nav.classList.remove('show');
+            const icon = mobileMenu?.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
         }
     });
 }
@@ -272,6 +334,46 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 5000);
     });
 });
+
+// Dynamic meal rotation functionality
+function initializeMealRotation() {
+    const menuItems = document.getElementById('menuItems');
+    if (!menuItems) return;
+    
+    // Start rotation after 5 seconds, then every 8 seconds
+    setTimeout(() => {
+        shuffleMeals();
+        setInterval(shuffleMeals, 8000);
+    }, 5000);
+}
+
+function shuffleMeals() {
+    const menuContainer = document.getElementById('menuItems');
+    if (!menuContainer) return;
+    
+    const menuItems = Array.from(menuContainer.children);
+    if (menuItems.length < 2) return;
+    
+    // Add fade out animation
+    menuItems.forEach((item, index) => {
+        item.style.animation = 'fadeOut 0.5s ease-in-out';
+    });
+    
+    setTimeout(() => {
+        // Shuffle array
+        for (let i = menuItems.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [menuItems[i], menuItems[j]] = [menuItems[j], menuItems[i]];
+        }
+        
+        // Clear container and re-append shuffled items
+        menuContainer.innerHTML = '';
+        menuItems.forEach((item, index) => {
+            item.style.animation = `fadeIn 0.5s ease-in-out ${index * 0.1}s both`;
+            menuContainer.appendChild(item);
+        });
+    }, 500);
+}
 
 // Smooth scrolling for anchor links
 document.addEventListener('DOMContentLoaded', function() {

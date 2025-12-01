@@ -81,12 +81,39 @@ class Auth {
                 return $role_names[$role] ?? $role;
             }, $allowed_roles);
             
-            die("<div style='text-align: center; padding: 50px;'>
-                    <h2>Access Denied</h2>
-                    <p>Hello <strong>{$user_role_name}</strong>, you don't have permission to access this page.</p>
-                    <p>This page requires: <strong>" . implode(', ', $allowed_roles_names) . " access</strong></p>
-                    <a href='../index.php' class='btn'>Return to Home</a>
-                 </div>");
+            $allowed_text = implode(', ', $allowed_roles_names) . ' access';
+            
+            echo "<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Access Denied - Aunt Joy's Restaurant</title>
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'>
+    <link rel='stylesheet' href='../css/style.css'>
+</head>
+<body>
+    <header id='header'>
+        <div class='container header-container'>
+            <a href='../index.php' class='logo'>
+                <i class='fas fa-utensils'></i>
+                Aunt Joy's<span>Restaurant</span>
+            </a>
+        </div>
+    </header>
+    <section class='featured-menu' style='padding: 120px 0 80px;'>
+        <div class='container'>
+            <div style='max-width: 500px; margin: 0 auto; text-align: center;'>
+                <h1 style='color: var(--primary); margin-bottom: 20px;'>Access Denied</h1>
+                <p style='font-size: 18px; margin-bottom: 15px;'>Hello {$user_role_name}, you don't have permission to access this page.</p>
+                <p style='font-size: 16px; color: #666; margin-bottom: 30px;'>This page requires: <strong>{$allowed_text}</strong></p>
+                <a href='../index.php' class='btn'>Return to Home</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>";
+            exit;
         }
     }
 }

@@ -1,12 +1,14 @@
 <?php
 require_once 'includes/config.php';
 require_once 'includes/auth.php';
+require_once 'includes/functions.php';
+require_once 'includes/content_helper.php';
 
-// Get featured meals
+// Get featured meals with random order
 $stmt = $pdo->query("SELECT m.*, c.name as category_name FROM meals m 
                      LEFT JOIN categories c ON m.category_id = c.id 
                      WHERE m.is_available = 1 
-                     ORDER BY m.created_at DESC LIMIT 6");
+                     ORDER BY RAND() LIMIT 6");
 $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
@@ -63,6 +65,7 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </header>
 
     <!-- Hero Section -->
+    <?php if (shouldShowSection('hero_section')): ?>
     <section class="hero">
         <div class="floating-elements">
             <div class="floating-element"></div>
@@ -70,23 +73,27 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="floating-element"></div>
         </div>
         <div class="container hero-content">
-            <h1>Mzuzu's Favorite Cuisine</h1>
-            <p>Experience authentic Malawian flavors with our handcrafted dishes made from the finest local ingredients</p>
+            <h1><?php echo htmlspecialchars(getContent('hero', 'title', "Mzuzu's Favorite Cuisine")); ?></h1>
+            <p><?php echo htmlspecialchars(getContent('hero', 'subtitle', 'Fresh from the Malawian heartland, our handcrafted dishes bring you authentic flavor in every bite')); ?></p>
             <div class="hero-buttons">
-                <a href="customer/menu.php" class="btn">Order Now <i class="fas fa-arrow-right"></i></a>
-                <a href="customer/menu.php" class="btn btn-outline">View Our Menu</a>
+                <?php if (shouldShowSection('online_ordering')): ?>
+                <a href="customer/menu.php" class="btn"><?php echo htmlspecialchars(getContent('hero', 'button_text', 'Order Now')); ?> <i class="fas fa-arrow-right"></i></a>
+                <?php endif; ?>
+                <a href="customer/menu.php" class="btn btn-outline"><?php echo htmlspecialchars(getContent('hero', 'secondary_button_text', 'View Our Menu')); ?></a>
             </div>
         </div>
     </section>
+    <?php endif; ?>
 
     <!-- About Section -->
+    <?php if (shouldShowSection('about_section')): ?>
     <section class="about" id="about">
         <div class="container">
             <div class="about-content">
                 <div class="about-text">
-                    <h3>Our Story</h3>
-                    <p>Founded in 2005, Aunt Joy's Restaurant brings authentic Malawian flavors to your table. Our recipes have been passed down through generations, preserving the traditional tastes of local cuisine.</p>
-                    <p>We source our ingredients from local farmers to ensure the highest quality in every dish we serve while supporting our community.</p>
+                    <h3><?php echo htmlspecialchars(getContent('about', 'title', 'Our Story')); ?></h3>
+                    <p><?php echo htmlspecialchars(getContent('about', 'text1', 'Founded in 2012, Aunt Joy\'s Restaurant brings authentic Malawian flavors to your table. Our recipes have been passed down through generations, preserving the traditional tastes of local cuisine.')); ?></p>
+                    <p><?php echo htmlspecialchars(getContent('about', 'text2', 'We source our ingredients from local farmers to ensure the highest quality in every dish we serve while supporting our community.')); ?></p>
                     
                     <div class="about-features">
                         <div class="feature">
@@ -107,6 +114,7 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <p>Authentic Malawian cuisine</p>
                             </div>
                         </div>
+                        <?php if (shouldShowSection('delivery_info')): ?>
                         <div class="feature">
                             <div class="feature-icon">
                                 <i class="fas fa-truck"></i>
@@ -116,6 +124,7 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <p>Across Mzuzu</p>
                             </div>
                         </div>
+                        <?php endif; ?>
                         <div class="feature">
                             <div class="feature-icon">
                                 <i class="fas fa-award"></i>
@@ -133,6 +142,7 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
     </section>
+    <?php endif; ?>
 
     <!-- Featured Menu Section -->
     <section class="featured-menu">
@@ -141,9 +151,9 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <h2>Featured Dishes</h2>
                 <p>Discover our most popular Malawian specialties</p>
             </div>
-            <div class="menu-items">
-                <?php foreach($featured_meals as $meal): ?>
-                <div class="menu-item">
+            <div class="menu-items" id="menuItems">
+                <?php foreach($featured_meals as $index => $meal): ?>
+                <div class="menu-item" data-meal-id="<?php echo $meal['id']; ?>" style="animation-delay: <?php echo $index * 0.1; ?>s">
                     <div class="menu-item-image">
                         <img src="<?php echo $meal['image_url']; ?>" alt="<?php echo $meal['name']; ?>">
                         <div class="menu-item-badge"><?php echo $meal['category_name']; ?></div>
@@ -187,12 +197,12 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
             <div class="testimonial-container">
                 <div class="testimonial">
-                    <p class="testimonial-text">"The best Malawian food I've had in Mzuzu! The nsima was perfectly cooked and the flavors were incredible. We'll definitely be ordering again!"</p>
+                    <p class="testimonial-text">"<?php echo htmlspecialchars(getContent('testimonial', 'text', 'The best Malawian food I\'ve had in Mzuzu! The nsima was perfectly cooked and the flavors were incredible. We\'ll definitely be ordering again!')); ?>"</p>
                     <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="<?php echo htmlspecialchars(getContent('testimonial', 'author', 'Sarah Banda')); ?>">
                         <div class="author-info">
-                            <h4>Sarah Banda</h4>
-                            <p>Regular Customer</p>
+                            <h4><?php echo htmlspecialchars(getContent('testimonial', 'author', 'Sarah Banda')); ?></h4>
+                            <p><?php echo htmlspecialchars(getContent('testimonial', 'role', 'Regular Customer')); ?></p>
                         </div>
                     </div>
                 </div>
@@ -215,7 +225,7 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </div>
                         <div class="contact-text">
                             <h3>Address</h3>
-                            <p>123 Mzuzu Road, Mzuzu, Malawi</p>
+                            <p><?php echo htmlspecialchars(getContent('contact', 'address', '123 Mzuzu Road, Mzuzu, Malawi')); ?></p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -224,7 +234,7 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </div>
                         <div class="contact-text">
                             <h3>Phone</h3>
-                            <p>+265 123 4567</p>
+                            <p><?php echo htmlspecialchars(getContent('contact', 'phone', '+265 123 4567')); ?></p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -233,7 +243,7 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </div>
                         <div class="contact-text">
                             <h3>Email</h3>
-                            <p>info@auntjoys.com</p>
+                            <p><?php echo htmlspecialchars(getContent('contact', 'email', 'info@auntjoys.com')); ?></p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -245,15 +255,15 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <table class="hours-table">
                                 <tr>
                                     <td>Monday - Thursday</td>
-                                    <td>10:00 AM - 10:00 PM</td>
+                                    <td><?php echo htmlspecialchars(getContent('hours', 'mon_thu', '10:00 AM - 10:00 PM')); ?></td>
                                 </tr>
                                 <tr>
                                     <td>Friday - Saturday</td>
-                                    <td>10:00 AM - 11:00 PM</td>
+                                    <td><?php echo htmlspecialchars(getContent('hours', 'fri_sat', '10:00 AM - 11:00 PM')); ?></td>
                                 </tr>
                                 <tr>
                                     <td>Sunday</td>
-                                    <td>12:00 PM - 9:00 PM</td>
+                                    <td><?php echo htmlspecialchars(getContent('hours', 'sunday', '12:00 PM - 9:00 PM')); ?></td>
                                 </tr>
                             </table>
                         </div>
@@ -295,9 +305,9 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <div class="footer-column">
                     <h3>Contact Info</h3>
                     <ul class="footer-links">
-                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Mzuzu Road, Mzuzu</a></li>
-                        <li><a href="#"><i class="fas fa-phone"></i> +265 123 4567</a></li>
-                        <li><a href="#"><i class="fas fa-envelope"></i> info@auntjoys.com</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars(getContent('contact', 'address', '123 Mzuzu Road, Mzuzu')); ?></a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> <?php echo htmlspecialchars(getContent('contact', 'phone', '+265 123 4567')); ?></a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> <?php echo htmlspecialchars(getContent('contact', 'email', 'info@auntjoys.com')); ?></a></li>
                     </ul>
                 </div>
             </div>

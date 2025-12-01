@@ -104,8 +104,8 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll(PDO::FETCH_ASSOC
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="dashboard.php">Dashboard</a></li>
                     <li><a href="meals.php" class="active">Meals</a></li>
-                    <li><a href="orders.php">Orders</a></li>
-                    <li><a href="users.php">Users</a></li>
+                    <li><a href="order.php">Orders</a></li>
+                    <li><a href="user.php">Users</a></li>
                     <li><a href="../includes/logout.php">Logout (<?php echo $_SESSION['full_name']; ?>)</a></li>
                 </ul>
             </nav>
@@ -202,7 +202,7 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll(PDO::FETCH_ASSOC
                                                 <?php endif; ?>
                                             </td>
                                             <td>
-                                                <a href="edit_meal.php?id=<?php echo $meal['id']; ?>" class="btn" style="padding: 5px 10px; background: #007bff;">
+                                                <a href="edit_meal.php?id=<?php echo $meal['id']; ?>" class="btn" style="padding: 5px 10px; background: var(--secondary);">
                                                     <i class="fas fa-edit"></i> Edit
                                                 </a>
                                                 <form method="POST" style="display: inline;">

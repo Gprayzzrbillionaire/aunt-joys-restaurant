@@ -45,8 +45,7 @@ $order_items = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <ul>
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="dashboard.php">Dashboard</a></li>
-                    <li><a href="orders.php">Orders</a></li>
-                    <li><a href="order_details.php" class="active">Order Details</a></li>
+                    <li><a href="order.php">Orders</a></li>
                     <li><a href="../includes/logout.php">Logout (<?php echo $_SESSION['full_name']; ?>)</a></li>
                 </ul>
             </nav>
@@ -112,7 +111,7 @@ $order_items = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
             
             <div style="margin-top: 20px;">
-                <a href="orders.php" class="btn">
+                <a href="order.php" class="btn">
                     <i class="fas fa-arrow-left"></i> Back to Orders
                 </a>
             </div>

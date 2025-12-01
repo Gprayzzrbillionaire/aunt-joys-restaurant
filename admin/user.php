@@ -59,8 +59,8 @@ $users = $pdo->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll(P
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="dashboard.php">Dashboard</a></li>
                     <li><a href="meals.php">Meals</a></li>
-                    <li><a href="orders.php">Orders</a></li>
-                    <li><a href="users.php" class="active">Users</a></li>
+                    <li><a href="order.php">Orders</a></li>
+                    <li><a href="user.php" class="active">Users</a></li>
                     <li><a href="../includes/logout.php">Logout (<?php echo $_SESSION['full_name']; ?>)</a></li>
                 </ul>
             </nav>
@@ -78,6 +78,10 @@ $users = $pdo->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll(P
             
             <?php if (isset($error)): ?>
                 <div class="alert alert-error"><?php echo $error; ?></div>
+            <?php endif; ?>
+            
+            <?php if (isset($_GET['success'])): ?>
+                <div class="alert alert-success">User updated successfully!</div>
             <?php endif; ?>
             
             <!-- Create New User Form -->
@@ -166,6 +170,10 @@ $users = $pdo->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll(P
                                         <i class="fas fa-save"></i> Update
                                     </button>
                                 </form>
+                                <a href="edit_user.php?id=<?php echo $user['id']; ?>" 
+                                   class="btn" style="padding: 6px 12px; font-size: 13px; background: var(--secondary); margin-left: 5px;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
                             </td>
                         </tr>
                         <?php endforeach; ?>
