@@ -3,53 +3,9 @@ require_once '../includes/config.php';
 require_once '../includes/auth.php';
 $auth->requireRole(['manager', 'admin']);
 
-// Get filter parameters
-$month = $_GET['month'] ?? date('m');
-$year = $_GET['year'] ?? date('Y');
-
-// Generate reports
-$revenue_report = $pdo->prepare("
-    SELECT DATE(created_at) as date, SUM(total_amount) as revenue, COUNT(*) as orders 
-    FROM orders 
-    WHERE status = 'delivered' AND MONTH(created_at) = ? AND YEAR(created_at) = ?
-    GROUP BY DATE(created_at) 
-    ORDER BY date DESC
-");
-$revenue_report->execute([$month, $year]);
-$daily_revenue <?php
-session_start();
-require_once '../includes/db.php';
-
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'manager') {
-    header('Location: ../login.php');
-    exit();
-}
-
 $month = $_GET['month'] ?? date('n');
 $year = $_GET['year'] ?? date('Y');
 
-// Daily revenue
-$revenue_report = $pdo->prepare("
-    SELECT DATE(created_at) as date, COUNT(*) as orders, SUM(total_amount) as revenue
-    FROM orders 
-    WHERE status = 'delivered' AND MONTH(created_at) = ? AND YEAR(created_at) = ?
-    GROUP BY DATE(created_at)
-    ORDER BY date
-");
-$revenue_report->execute([$month, $year]);
-$daily_revenue <?php
-session_start();
-require_once '../includes/db.php';
-
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'manager') {
-    header('Location: ../login.php');
-    exit();
-}
-
-$month = $_GET['month'] ?? date('n');
-$year = $_GET['year'] ?? date('Y');
-
-// Daily revenue
 $revenue_report = $pdo->prepare("
     SELECT DATE(created_at) as date, COUNT(*) as orders, SUM(total_amount) as revenue
     FROM orders 
@@ -60,7 +16,6 @@ $revenue_report = $pdo->prepare("
 $revenue_report->execute([$month, $year]);
 $daily_revenue = $revenue_report->fetchAll(PDO::FETCH_ASSOC);
 
-// Best selling items
 $best_sellers = $pdo->prepare("
     SELECT m.name, SUM(oi.quantity) as total_sold, SUM(oi.quantity * oi.price) as revenue
     FROM order_items oi
@@ -74,7 +29,6 @@ $best_sellers = $pdo->prepare("
 $best_sellers->execute([$month, $year]);
 $top_items = $best_sellers->fetchAll(PDO::FETCH_ASSOC);
 
-// Monthly summary
 $monthly_summary = $pdo->prepare("
     SELECT 
         COUNT(*) as total_orders,
@@ -94,6 +48,55 @@ $summary = $monthly_summary->fetch(PDO::FETCH_ASSOC);
     <title>Sales Reports - Aunt Joy's Restaurant</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #e63946;
+        }
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .export-btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .export-btn i {
+            font-size: 16px;
+        }
+    </style>
 </head>
 <body>
     <header id="header">
@@ -119,7 +122,6 @@ $summary = $monthly_summary->fetch(PDO::FETCH_ASSOC);
             <h1>Sales Reports</h1>
             <p style="color: #666; margin-bottom: 30px;">Analyze restaurant performance and sales data.</p>
             
-            <!-- Filters -->
             <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px;">
                 <h3>Report Filters</h3>
                 <form method="GET">
@@ -149,19 +151,25 @@ $summary = $monthly_summary->fetch(PDO::FETCH_ASSOC);
                         <button type="submit" class="btn">
                             <i class="fas fa-filter"></i> Generate Report
                         </button>
-                        
-                        <a href="export_report.php?format=pdf&month=<?php echo $month; ?>&year=<?php echo $year; ?>" class="btn" style="background: #dc3545; margin-left: 10px;">
-                            <i class="fas fa-file-pdf"></i> Export PDF
-                        </a>
-                        
-                        <a href="export_report.php?format=excel&month=<?php echo $month; ?>&year=<?php echo $year; ?>" class="btn" style="background: #28a745; margin-left: 10px;">
-                            <i class="fas fa-file-excel"></i> Export Excel
-                        </a>
                     </div>
                 </form>
+                
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                    <h4>Export Report</h4>
+                    <div class="export-buttons">
+                        <a href="simple_export.php?format=pdf&month=<?php echo $month; ?>&year=<?php echo $year; ?>" class="export-btn" style="background: #dc3545;" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Export PDF
+                        </a>
+                        <a href="simple_export.php?format=excel&month=<?php echo $month; ?>&year=<?php echo $year; ?>" class="export-btn" style="background: #28a745;">
+                            <i class="fas fa-file-excel"></i> Export Excel
+                        </a>
+                        <a href="simple_export.php?format=word&month=<?php echo $month; ?>&year=<?php echo $year; ?>" class="export-btn" style="background: #007bff;">
+                            <i class="fas fa-file-word"></i> Export Word
+                        </a>
+                    </div>
+                </div>
             </div>
             
-            <!-- Summary Cards -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <h3>Total Orders</h3>
@@ -180,7 +188,6 @@ $summary = $monthly_summary->fetch(PDO::FETCH_ASSOC);
                 </div>
             </div>
             
-            <!-- Daily Revenue -->
             <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px;">
                 <h2>Daily Revenue - <?php echo date('F Y', mktime(0, 0, 0, $month, 1, $year)); ?></h2>
                 <?php if (count($daily_revenue) > 0): ?>
@@ -211,7 +218,6 @@ $summary = $monthly_summary->fetch(PDO::FETCH_ASSOC);
                 <?php endif; ?>
             </div>
             
-            <!-- Best Sellers -->
             <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
                 <h2>Best Selling Items - <?php echo date('F Y', mktime(0, 0, 0, $month, 1, $year)); ?></h2>
                 <?php if (count($top_items) > 0): ?>

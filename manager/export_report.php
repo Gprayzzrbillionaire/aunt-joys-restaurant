@@ -4,7 +4,7 @@ require_once '../includes/auth.php';
 $auth->requireRole(['manager', 'admin']);
 
 $format = $_GET['format'] ?? 'pdf';
-$month = $_GET['month'] ?? date('m');
+$month = $_GET['month'] ?? date('n');
 $year = $_GET['year'] ?? date('Y');
 
 // Get report data
