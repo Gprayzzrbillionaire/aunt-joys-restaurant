@@ -4,7 +4,7 @@ require_once '../includes/auth.php';
 $auth->requireRole(['admin']);
 
 // Get statistics
-$total_orders = $pdo->query("SELECT COUNT(*) as count FROM orders")->fetch()['count']
+$total_orders = $pdo->query("SELECT COUNT(*) as count FROM orders")->fetch()['count'];
 $total_revenue = $pdo->query("SELECT SUM(total_amount) as total FROM orders WHERE status = 'delivered'")->fetch()['total'] ?? 0;
 $total_meals = $pdo->query("SELECT COUNT(*) as count FROM meals")->fetch()['count'];
 $pending_orders = $pdo->query("SELECT COUNT(*) as count FROM orders WHERE status = 'pending'")->fetch()['count'];
