@@ -146,7 +146,8 @@ function updateCartModal() {
     if (!cartItems) return;
     
     // Fetch current cart data from server
-    fetch('../includes/get_cart.php')
+    const basePath = window.location.pathname.includes('/customer/') || window.location.pathname.includes('/admin/') || window.location.pathname.includes('/manager/') || window.location.pathname.includes('/staff/') ? '../includes/get_cart.php' : 'includes/get_cart.php';
+    fetch(basePath)
         .then(response => response.json())
         .then(cart => {
             let total = 0;
@@ -192,7 +193,8 @@ function syncCartWithSession() {
     const cartCount = document.querySelector('.cart-count');
     if (!cartCount) return;
     
-    fetch('../includes/get_cart.php')
+    const basePath = window.location.pathname.includes('/customer/') || window.location.pathname.includes('/admin/') || window.location.pathname.includes('/manager/') || window.location.pathname.includes('/staff/') ? '../includes/get_cart.php' : 'includes/get_cart.php';
+    fetch(basePath)
         .then(response => response.json())
         .then(cart => {
             const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
@@ -307,7 +309,8 @@ window.addEventListener('load', function() {
 
 // Make functions available globally for debugging
 window.debugCart = function() {
-    fetch('../includes/get_cart.php')
+    const basePath = window.location.pathname.includes('/customer/') || window.location.pathname.includes('/admin/') || window.location.pathname.includes('/manager/') || window.location.pathname.includes('/staff/') ? '../includes/get_cart.php' : 'includes/get_cart.php';
+    fetch(basePath)
         .then(response => response.json())
         .then(cart => {
             console.log('Cart contents:', cart);
