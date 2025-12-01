@@ -70,7 +70,7 @@ $featured_meals = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="floating-element"></div>
         </div>
         <div class="container hero-content">
-            <h1>Mzuzu's Favorite Cuisine</h1>
+            <h1>Mzuzu's Favorite Cuisines</h1>
             <p>Experience authentic Malawian flavors with our handcrafted dishes made from the finest local ingredients</p>
             <div class="hero-buttons">
                 <a href="customer/menu.php" class="btn">Order Now <i class="fas fa-arrow-right"></i></a>
