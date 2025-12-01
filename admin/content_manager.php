@@ -17,9 +17,9 @@ if ($_POST) {
     }
     
     if (isset($_POST['add_content'])) {
-        $stmt = $pdo->prepare("INSERT INTO site_content (section, content_key, content_value) VALUES (?, ?, ?)");
-        $stmt->execute([$_POST['section'], $_POST['key_name'], $_POST['new_content']]);
-        $success = "New content added successfully!";
+        $stmt = $pdo->prepare("INSERT INTO site_content (section, content_key, content_value) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE content_value = ?");
+        $stmt->execute([$_POST['section'], $_POST['key_name'], $_POST['new_content'], $_POST['new_content']]);
+        $success = "Content saved successfully!";
     }
     
     if (isset($_POST['delete_content'])) {
